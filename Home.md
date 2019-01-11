@@ -6,12 +6,14 @@ This is my first plugin for Redmine. I love redmine, I think it's basically the 
 
 ## General Installation/Setup
 
+
+
 ## Tips and tricks
 
 <button onclick="PopupCenter('https://www.google.com/chrome/browser/desktop/index.html','Chrome',1100,600)">Chrome</button>
 
 <a href="javascript:void(0)" onclick="PopupCenter('https://www.google.com/chrome/browser/desktop/index.html','Chrome',1100,600)">Chrome</a>
 
-
+slack://user?team={TEAM_ID}&id={USER_ID}
 
 
