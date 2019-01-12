@@ -34,8 +34,7 @@ There are a LOT of settings so I will list them all out with relevant notes.  In
 
 * Link URL - this is the link that will be executed when they click the link name. Note that it may be a simple, statis link, or more likely it will be a dynamic link which is built from a combination of hard text and soft variables.  So for example you might use `http://sip:%email%` which would create a Skype for business URL and replace the %email% with the user email for each watcher.  The replacement variables you can use are as follows -
 
-* * %email%
-* *  
+  * %email%  
 
 
 
