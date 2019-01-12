@@ -30,9 +30,12 @@ There are a LOT of settings so I will list them all out with relevant notes.  In
 
 * Watcher Link 1 and 2 - you will see TWO sections which are identical in every way, so you can add one or two links after each name. NOTE that NO LINKS will show if you do NOT have the permission 'View im links' checked for your user role.
 
-* Link Name - as it says, a simple link name like Skype or Slack or Teams - that's what the user will see and click. If you leave this BLANK
+* Link Name - as it says, a simple link name like Skype or Slack or Teams - that's what the user will see and click. If you leave this BLANK it turns off the link altogether.
 
-*  
+* Link URL - this is the link that will be executed when they click the link name. Note that it may be a simple, statis link, or more likely it will be a dynamic link which is built from a combination of hard text and soft variables.  So for example you might use `http://sip:%email%` which would create a Skype for business URL and replace the %email% with the user email for each watcher.  The replacement variables you can use are as follows -
+
+* * %email%
+* *  
 
 
 
