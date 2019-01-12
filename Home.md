@@ -10,6 +10,14 @@ This is my first plugin for Redmine. I love redmine, I think it's basically the 
 
 Installation is standard plugin install. No migration required but you might want to bounce the server just to be sure.
 
+You *may want to create either one or two custom fields at the user level which you can then populate and use when building the URL (see below). Note that this is NOT required!  If you use something like Skype for business which has a standardized pattern of user names (for example your email addresses) then this would NOT be required. But, if you use something like Slack, where the user id is actually an internally codes string that needs to be included in the link, then you could use this kind of field.
+
+Permissions and Plugin settings are detailed below 
+
+* Quick Start
+
+The following gives you all the settings for a quick start. I would suggest you start with this, and then adjust the settings as you go along to customize to your needs.
+
 ### Permissions
 
 You MUST go and set up one or both permissions to your role(s).  There are two -
@@ -34,9 +42,36 @@ There are a LOT of settings so I will list them all out with relevant notes.  In
 
 * Link URL - this is the link that will be executed when they click the link name. Note that it may be a simple, statis link, or more likely it will be a dynamic link which is built from a combination of hard text and soft variables.  So for example you might use `http://sip:%email%` which would create a Skype for business URL and replace the %email% with the user email for each watcher.  The replacement variables you can use are as follows -
 
-  * %email%  
+  * %email% - primary email address on the user record
+  * %firstname% - user record first name
+  * %lastname% - user record last name
+  * %username% - user login so could be jdoe or jdoe@domain.com depending on your setups
+  * %firstinitial% - first character of user record first name
+  * %cf% - contents of custom field for this user as indicated in settings (see below)
 
+Note that the replacements will be done, and that all case is retained and required. So for example %EMAIL% will not work. Also if the contents of %cf% is 'UXXYZ123' that is how it will be rendered in the final link - this can be significant for apps like Slack, where case is sensitive.
 
+* Include Strings - this would normally be a list of comma separated domains, but in fact it could be any strings, which are then tested for inclusion in the users EMAIL address (i.e. NO other source fields are tested). Note that the case here is NOT sensitive so you can use DOMAIN.COM or domain.com just the same.  A few examples as follows -
+
+  * company.com - just add links for your company domain
+  * company.com,supportco.com - add links for your company and for your Managed Services support company
+  * mpaul,jblow,dduck - just add links for these 3 specific users only, no-one else
+  * @ - add links for all users (because @ is always in the email address that is being tested)
+
+* Exclude Strings - this would normally be a list of email addresses you specifically want to EXCLUDE from adding links. Generally you would use this for non-personal users such as generalized support users or notification accounts.  SOme examples -
+
+  * ap@company.com - don't add a link for this general dept email
+  * support@supportco.com,beyonce@music.com - don't add links for the general support email, or for specific people who are too fancy for the users to be pinging them!
+
+* User Custom Field
+
+You can create one or two text fields at the user level if you like, and then you can reference these in your URL string as %cf% - note that this is not required, but it does allow you to create links for users where the pattern is not regular enough to use the other settings, OR if you want to override the generalized pattern to account for specific user anomalies.
+
+To use this field, simply create the custom field as a text field, name it (like 'Slack ID'), then in the plugin select that field for either link 1 or link 2 settings.  NOTE that when you use this field, the include/exclude strings work a bit differently -
+
+  * if the value of the field for the user is nil, and the url includes a %cf% then the link will NOT be displayed
+  * if the value of the field is is not nil, and the url is nil, then it will just display the full value as is
+  * if the value of the field is not nil, and the url is also not nil, it will evaluate the include/exclude and do the normal substitutions 
 
 ## Tips and tricks
 
