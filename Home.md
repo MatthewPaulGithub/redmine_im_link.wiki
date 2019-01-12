@@ -69,9 +69,10 @@ You can create one or two text fields at the user level if you like, and then yo
 
 To use this field, simply create the custom field as a text field, name it (like 'Slack ID'), then in the plugin select that field for either link 1 or link 2 settings.  NOTE that when you use this field, the include/exclude strings work a bit differently -
 
-  * if the value of the field for the user is nil, and the url includes a %cf% then the link will NOT be displayed
-  * if the value of the field is is not nil, and the url is nil, then it will just display the full value as is
-  * if the value of the field is not nil, and the url is also not nil, it will evaluate the include/exclude and do the normal substitutions 
+                     
+value is nil
+value is not nil
+
 
 ## Tips and tricks
 
