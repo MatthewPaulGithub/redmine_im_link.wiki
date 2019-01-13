@@ -2,7 +2,7 @@
 
 ## Summary
 
-This is my first plugin for Redmine. I love redmine, I think it's basically the best project management/team collaboration tool out there, and I use it in my work as an oracle consultant. But, I'm at a lot of big companies, where they use Skype for Business, or Slack, or MS Teams, and so I wanted to integrate those IM platforms into redmine. Typically I try to stay 'on ticket' and do updates in redmine itself, but sometimes it's easier to ping someone and ask them for a quick clarification on something or to do a screenshare etc.  So this plugin is an attempt to do that.
+This is my first plugin for Redmine. I love redmine, I think it's the best project management/team collaboration tool out there (even though I also work with the 'big guys' like Jira and ServiceNow professionally), and I use it in my work as an oracle consultant. But, I'm at a lot of big companies, where they use Skype for Business, or Slack, or MS Teams, and so I wanted to integrate those IM platforms into redmine. Typically I try to stay 'on ticket' and do updates in redmine itself, but sometimes it's easier to ping someone and ask them for a quick clarification on something or to do a screenshare etc.  So this plugin is an attempt to do that.
 
 ## General Installation/Setup
 
@@ -74,17 +74,25 @@ You can create one or two text fields at the user level if you like, and then yo
 
 To use this field, simply create the custom field as a text field, name it (like 'Slack ID'), then in the plugin select that field for either link 1 or link 2 settings.  NOTE that when you use this field, the include/exclude strings work a bit differently -
 
-                     
-value is nil
-value is not nil
-
+* if user custom value is null and the url includes %cf% then do not display link
+* if user custom value is not null and the url is null or doesn't include %cf% then display link (overrides standard link)
+* if user custom value is not null and the url includes %cf% build the link and substitute as for other values
 
 ## Tips and tricks
 
-<button onclick="PopupCenter('https://www.google.com/chrome/browser/desktop/index.html','Chrome',1100,600)">Chrome</button>
+* Footer html can be anything you like but you can use the following advanced option examples -
+  * Button with Popup - `<button onclick="OpenPopup('https://www.google.com',1100,600)">example1</button>`
+  * Button with Tab - `<button onclick="OpenTab('https://www.google.com',1100,600)">example2</button>`
+  * Link with Tab - `<a href="javascript:void(0)" onclick="PopupCenter('https://www.google.com')">Chrome</a>`
 
-<a href="javascript:void(0)" onclick="PopupCenter('https://www.google.com/chrome/browser/desktop/index.html','Chrome',1100,600)">Chrome</a>
+## URI linkage to IM apps
 
-slack://user?team={TEAM_ID}&id={USER_ID}
+Various apps use different linkage standards.  A selection are shown here, you would need to adjust for your environment -
+ 
+* Skype for Business - `sip:@email@`
+
+* Slack - slack://channel?team=TYYYYYY&id=%cf% - the team and user ID's are specific to your slack instance. You can find those as follows -
+  * Team ID - open slack in browser, right click to view source, ctrl-f and look for 'team_id' - it will be something like 'UABC123XX' - you can include that value in the link url as shown above.
+  * User ID - This is a little more difficult. Open slack in a CHROME browser. Click Fn-F12. Click on the 'select element' pointer at the top left of the panel. Then click the name you want to get the ID for. It will show you the code in the right hand panel and just above the name it will show the 'data-drag-id'. That will have an ID like 'D2KPXGXXX'.  That is the ID you will want to use in your user custom field so that it will then be combined with the link above to build the slack link.
 
 
