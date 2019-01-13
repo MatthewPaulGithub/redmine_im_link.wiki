@@ -81,7 +81,8 @@ To use this field, simply create the custom field as a text field, name it (like
 ## Tips and tricks
 
 * Footer html can be anything you like but you can use the following advanced option examples -
-  * Button with Popup - `<button onclick="OpenPopup('https://www.google.com',1100,600)">example1</button>`
+  * Button with Popup - 
+    <button onclick="OpenPopup('https://www.google.com',1100,600)">example1</button>
   * Button with Tab - `<button onclick="OpenTab('https://www.google.com',1100,600)">example2</button>`
   * Link with Tab - `<a href="javascript:void(0)" onclick="PopupCenter('https://www.google.com')">Chrome</a>`
 
