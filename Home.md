@@ -51,6 +51,11 @@ There are a LOT of settings so I will list them all out with relevant notes.  In
 
 Note that the replacements will be done, and that all case is retained and required. So for example %EMAIL% will not work. Also if the contents of %cf% is 'UXXYZ123' that is how it will be rendered in the final link - this can be significant for apps like Slack, where case is sensitive.
 
+* Link Type - This can be Default, New, or Popup as follows -
+  * Default - use this for links to Skype, Slack, IM's etc. 
+  * New - Opens a new tab or window depending on your browser settings ("_blank")
+  * Popup - Pops up a new window independent of the existing one (NOTE - popups must be enabled)
+
 * Include Strings - this would normally be a list of comma separated domains, but in fact it could be any strings, which are then tested for inclusion in the users EMAIL address (i.e. NO other source fields are tested). Note that the case here is NOT sensitive so you can use DOMAIN.COM or domain.com just the same.  A few examples as follows -
 
   * company.com - just add links for your company domain
