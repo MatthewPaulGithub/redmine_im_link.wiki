@@ -30,6 +30,8 @@ The following gives you all the settings for a quick start. I would suggest you 
 
 Installation is standard plugin install. No migration required but you might want to bounce the server just to be sure.
 
+`bundle exec rake redmine:plugins:migrate RAILS_ENV=production`
+
 You *may want to create either one or two custom fields at the user level which you can then populate and use when building the URL (see below). Note that this is NOT required!  If you use something like Skype for business which has a standardized pattern of user names (for example your email addresses) then this would NOT be required. But, if you use something like Slack, where the user id is actually an internally codes string that needs to be included in the link, then you could use this kind of field.
 
 Permissions and Plugin settings are detailed below 
