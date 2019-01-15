@@ -4,6 +4,26 @@
 
 This is my first plugin for Redmine. I love redmine, I think it's the best project management/team collaboration tool out there (even though I also work with the 'big guys' like Jira and ServiceNow professionally), and I use it in my work as an oracle consultant. But, I'm at a lot of big companies, where they use Skype for Business, or Slack, or MS Teams, and so I wanted to integrate those IM platforms into redmine. Typically I try to stay 'on ticket' and do updates in redmine itself, but sometimes it's easier to ping someone and ask them for a quick clarification on something or to do a screenshare etc.  So this plugin is an attempt to do that.
 
+## Quick Start
+
+The following gives you all the settings for a quick start. I would suggest you start with this, and then adjust the settings as you go along to customize to your needs. The following is a quick setup example for skype for business -
+
+1. Install the Plugin as normal then bounce
+1. Go to Roles and check View im links
+1. Go to Plugin Settings and select the following -
+   * Enable Autowatch - checked
+   * Enable AUthor/Assignee - unchecked
+   * HTML Footer - blank
+   * Popup Window size - 1100,600
+   * Link Name - Skype
+   * Link URL - sip:%email%
+   * Link Type - Default
+   * Include Strings - @  (@ = ALL so this will always show the link)
+   * Exclude Strings - blank
+   * User Custom Field - blank
+   * Watcher Link 2 fields - all blank
+
+
 ## General Installation/Setup
 
 ### Installation
@@ -13,10 +33,6 @@ Installation is standard plugin install. No migration required but you might wan
 You *may want to create either one or two custom fields at the user level which you can then populate and use when building the URL (see below). Note that this is NOT required!  If you use something like Skype for business which has a standardized pattern of user names (for example your email addresses) then this would NOT be required. But, if you use something like Slack, where the user id is actually an internally codes string that needs to be included in the link, then you could use this kind of field.
 
 Permissions and Plugin settings are detailed below 
-
-* Quick Start
-
-The following gives you all the settings for a quick start. I would suggest you start with this, and then adjust the settings as you go along to customize to your needs.
 
 ### Permissions
 
