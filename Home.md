@@ -2,14 +2,14 @@
 
 ## Summary
 
-This is my first plugin for Redmine. I love redmine, I think it's the best project management/team collaboration tool out there (even though I also work with the 'big guys' like Jira and ServiceNow professionally), and I use it in my work as an oracle consultant. But, I'm at a lot of big companies, where they use Skype for Business, or Slack, or MS Teams, and so I wanted to integrate those IM platforms into redmine. Typically I try to stay 'on ticket' and do updates in redmine itself, but sometimes it's easier to ping someone and ask them for a quick clarification on something or to do a screenshare etc.  So this plugin is an attempt to do that.
+This is my first plugin for Redmine. The purpose of it is to integrate existing large company Instant message apps into Redmine by placing links in the watcher section. I'm at a lot of big companies, where they use Skype for Business, or Slack, or MS Teams, and so I wanted to integrate those IM platforms into redmine. Typically I try to stay 'on ticket' and do updates in redmine itself, but sometimes it's easier to ping someone and ask them for a quick clarification on something or to do a screenshare etc.  So this plugin is an attempt to make that a smoother process.
 
 ## Quick Start
 
 The following gives you all the settings for a quick start. I would suggest you start with this, and then adjust the settings as you go along to customize to your needs. The following is a quick setup example for skype for business -
 
-1. Install the Plugin as normal then bounce
-1. Go to Roles and check View im links
+1. Install the Plugin as normal then bounce (no migration needed)
+1. Go to Roles and check View im links and optionally View im links footer (this is important - nothing will be displayed if one or both of these permissions are set)
 1. Go to Plugin Settings and select the following -
    * Enable Autowatch - checked
    * Enable AUthor/Assignee - unchecked
@@ -28,9 +28,7 @@ The following gives you all the settings for a quick start. I would suggest you 
 
 ### Installation
 
-Installation is standard plugin install. No migration required but you might want to bounce the server just to be sure.
-
-`bundle exec rake redmine:plugins:migrate RAILS_ENV=production`
+Installation is standard plugin install. No migration required but you will need to bounce the server.
 
 You *may want to create either one or two custom fields at the user level which you can then populate and use when building the URL (see below). Note that this is NOT required!  If you use something like Skype for business which has a standardized pattern of user names (for example your email addresses) then this would NOT be required. But, if you use something like Slack, where the user id is actually an internally codes string that needs to be included in the link, then you could use this kind of field.
 
