@@ -66,6 +66,8 @@ There are a LOT of settings so I will list them all out with relevant notes.  In
   * %username% - user login so could be jdoe or jdoe@domain.com depending on your setups
   * %firstinitial% - first character of user record first name
   * %cf% - contents of custom field for this user as indicated in settings (see below)
+  * %subject% - subject of issue
+  * %id% - id of issue
 
 Note that the replacements will be done, and that all case is retained and required. So for example %EMAIL% will not work. Also if the contents of %cf% is 'UXXYZ123' that is how it will be rendered in the final link - this can be significant for apps like Slack, where case is sensitive.
 
