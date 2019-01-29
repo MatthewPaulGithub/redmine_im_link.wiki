@@ -12,7 +12,7 @@ The following gives you all the settings for a quick start. I would suggest you 
 1. Go to Roles and check View im links and optionally View im links footer (this is important - nothing will be displayed if one or both of these permissions are set)
 1. Go to Plugin Settings and select the following -
    * Enable Autowatch - checked
-   * Enable AUthor/Assignee - unchecked
+   * Enable Author/Assignee - unchecked
    * HTML Footer - blank
    * Popup Window size - 1100,600
    * Link Name - Skype
@@ -50,7 +50,7 @@ There are a LOT of settings so I will list them all out with relevant notes.  In
 
 * Enable Author/Assignee section - this can generally be used as an _alternative_ to the autowatch functionality. That's to say, some people don't like to use the autowatch because you can end up with a lot of watchers. So that's ok, but this plugin is predicated on adding links after the watcher names in the sidebar. So if you just have the author and assignee and you want to ping them, if you don't have autowatch on, no link!  So to solve that, I added this option which adds a section right underneath the watchers called Author/Assignee, and it then adds in the two names. NOTE that if you use this with autowatch, or if the author/assignee are the same, you're going to get duplication of names. In any case, in this section, the Author comes first, the assignee second, and an icon also indicates which is which.
 
-* HTML For footer - this is optional and ONLY works if you check the permission _view im link footer_ - the idea being that you may want to add buttons or links at the bottom which are either generic or specific to the current user.  An example would be a popup box to a generic messaging screen, or opening a new tab for a different ticketing system or helpdesk (in corporate environments that is quite normal for third party support managed services).   You can add any html you like. NOTE that it comes immediately after either the watcher names or the Author/Assignee names so you can add in text or links if needed. If you want a break start the html with <br>.  You can also use POPUPS and TABS with LINKS or BUTTONS here - see section later called 'Building Dynamic Links'.
+* HTML For footer - this is optional and ONLY works if you check the permission _view im link footer_ - the idea being that you may want to add buttons or links at the bottom which are either generic or specific to the current user.  An example would be a popup box to a generic messaging screen, or opening a new tab for a different ticketing system or helpdesk (in corporate environments that is quite normal for third party support managed services).   You can add any html you like. NOTE that it comes immediately after either the watcher names or the Author/Assignee names so you can add in text or links if needed. If you want a break start the html with <br>.  You can also use POPUPS and TABS with LINKS or BUTTONS here - see Tips and Tricks section.
 
 * Watcher Link 1 and 2 - you will see TWO sections which are identical in every way, so you can add one or two links after each name. NOTE that NO LINKS will show if you do NOT have the permission 'View im links' checked for your user role.
 
@@ -113,5 +113,3 @@ Various apps use different linkage standards.  A selection are shown here, you w
   * Team ID - open slack in browser, right click to view source, ctrl-f and look for 'team_id' - it will be something like 'UABC123XX' - you can include that value in the link url as shown above.
   * User ID - This is a little more difficult. Open slack in a CHROME browser. Click Fn-F12. Click on the 'select element' pointer at the top left of the panel. Then click the name you want to get the ID for. It will show you the code in the right hand panel and just above the name it will show the 'data-drag-id'. That will have an ID like 'D2KPXGXXX'.  That is the ID you will want to use in your user custom field so that it will then be combined with the link above to build the slack link.
   * Email - mailto:%email%?subject=%subject% [#%id%] - opens up your email and sends a side question to the user under your name and if they send back useful info you can forward to the ticket system and add that info.
-
-
