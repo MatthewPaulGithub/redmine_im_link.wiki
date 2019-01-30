@@ -109,15 +109,38 @@ Various apps use different linkage standards.  A selection are shown here, you w
  
 ### Skype for Business
 
-* Skype for Business - `sip:@email@`
+Skype for Business URI - `sip:@email@`
 
 ### Slack
 
-* Slack - slack://channel?team=TYYYYYY&id=%cf% - the team and user ID's are specific to your slack instance. You can find those as follows -
+Slack - slack://channel?team=TYYYYYY&id=%cf% - the team and user ID's are specific to your slack instance. You can find those as follows -
+
   * Team ID - open slack in browser, right click to view source, ctrl-f and look for 'team_id' - it will be something like 'UABC123XX' - you can include that value in the link url as shown above.
   * User ID - This is a little more difficult. Open slack in a CHROME browser. Click Fn-F12. Click on the 'select element' pointer at the top left of the panel. Then click the name you want to get the ID for. It will show you the code in the right hand panel and just above the name it will show the 'data-drag-id'. That will have an ID like 'D2KPXGXXX'.  That is the ID you will want to use in your user custom field so that it will then be combined with the link above to build the slack link.
   * Email - mailto:%email%?subject=%subject% [#%id%] - opens up your email and sends a side question to the user under your name and if they send back useful info you can forward to the ticket system and add that info.
 
 ### MSTeams
 
-* 
+NOTE - MSTeams does NOT offer direct URI linkage (as of Jan-19) to a specific user. You only have two options -
+
+1. Link to the Teams client, then choose the person
+1. Turn on Development Mode in your installation and client, which does offer direct linkage
+
+#### Link to Teams client
+
+NOTE - this will ONLY open the MSTeams client. Teams does NOT offer direct chat linkage yet!
+
+* PERMISSIONS - check "View IM Links"
+* PLUGIN SETTINGS
+  * Enable Autowatch - Checked
+  * Link Name - MSTeams
+  * Link URL - > https://teams.microsoft.com/l/chat/0/0?users=%email%
+  * Link Type - Default
+  * Include Strings - @
+
+### Link using Development Mode
+
+* Turn on Developer Preview - https://docs.microsoft.com/en-us/microsoftteams/platform/resources/dev-preview/developer-preview
+
+* Test a Deep link that uses the correct format - https://docs.microsoft.com/en-us/microsoftteams/platform/concepts/deep-links#generating-a-deep-link-to-a-chat
+ 
