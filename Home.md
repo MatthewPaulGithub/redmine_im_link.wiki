@@ -138,7 +138,9 @@ NOTE - this will ONLY open the MSTeams client. Teams does NOT offer direct chat 
   * Link Type - Default
   * Include Strings - @
 
-### Link using Development Mode
+#### Link using Development Mode
+
+NOTE - this solution should only be used if you are an expert at MSTeams and are comfortable with changing the setting at both the server and client level.
 
 * Turn on Developer Preview - https://docs.microsoft.com/en-us/microsoftteams/platform/resources/dev-preview/developer-preview
 
