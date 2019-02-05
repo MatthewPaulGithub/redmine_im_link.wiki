@@ -122,6 +122,7 @@ The FIRST time you click the link on your machine, it will ask you what program 
 * Link URL - `slack://channel?team=TYYYYYY&id=%cf%`
 * Link Type - Default
 * Include Strings - @ (or yourdomain.com if you just want to display link for your company)
+* User Custom Field - this MUST be set to a User Custom Field you have created and populated with the Slack User ID - see below how to get that. It will then be substituted by user in using the %cf% attribute above.
 
 NOTE - in the link URL slack://channel?team=TYYYYYY&id=%cf% - the team and user ID's are specific to your slack instance. You can find those as follows -
 
